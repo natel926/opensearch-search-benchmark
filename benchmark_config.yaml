@@ -1,0 +1,73 @@
+# =============================================================================
+# OpenSearch Search Quality Benchmark — Configuration
+# =============================================================================
+# Edit this file to benchmark your own indexes, pipelines, and queries.
+
+opensearch:
+  url: "https://localhost:9200"
+  username: "admin"
+  password: "admin"
+  verify_ssl: false
+
+# ---------------------------------------------------------------------------
+# Approaches to benchmark
+# ---------------------------------------------------------------------------
+# Each approach is an index + optional search pipeline.
+# Add as many as you want to compare.
+approaches:
+  - name: "Approach A"
+    index: "my_index_a"
+    pipeline: "my_search_pipeline_a"
+
+  - name: "Approach B"
+    index: "my_index_b"
+    pipeline: "my_search_pipeline_b"
+
+  # Add more approaches here:
+  # - name: "Approach C"
+  #   index: "my_index_c"
+  #   pipeline: "my_search_pipeline_c"
+
+# ---------------------------------------------------------------------------
+# Query source
+# ---------------------------------------------------------------------------
+# Two modes:
+#
+#   "file"    — Load from a local CSV or JSON file (recommended for most users)
+#   "dataset" — Load from a HuggingFace dataset (requires `pip install datasets`)
+#
+queries:
+  mode: "file"
+
+  # --- File mode settings ---
+  file_path: "example_queries.csv"
+  file_format: "csv"   # "csv" or "json"
+  # CSV must have columns: query, relevant_doc_id
+  # JSON must be an array of: {"query": "...", "relevant_docs": ["doc_id_1"]}
+  # For multiple relevant docs in CSV, separate with semicolons: "doc_1;doc_2"
+
+  # --- HuggingFace dataset mode settings (uncomment to use) ---
+  # mode: "dataset"
+  # dataset_name: "vidore/syntheticDocQA_government_reports_test"
+  # dataset_split: "test"
+  # query_field: "query"
+  # doc_id_template: "gov_{index_plus_1}"
+
+# ---------------------------------------------------------------------------
+# Evaluation settings
+# ---------------------------------------------------------------------------
+evaluation:
+  k_values: [5, 10]       # Evaluate metrics at these cutoffs
+  search_size: 10          # Number of results to retrieve per query
+  metrics:
+    - "ndcg"
+    - "mrr"
+    - "recall"
+    - "precision"
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+output:
+  dir: "benchmark_results"
+  save_per_query: true     # Save individual query results for debugging

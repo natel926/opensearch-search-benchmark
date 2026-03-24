@@ -1,0 +1,6 @@
+requests>=2.28.0
+PyYAML>=6.0
+urllib3>=1.26.0
+
+# Optional: only needed if using HuggingFace dataset mode for queries
+# datasets>=2.14.0
