@@ -13,7 +13,6 @@ This repo also includes setup tutorials for three multimodal document search app
 | ColPali Late Interaction | [tutorials/colpali_sagemaker_setup.md](tutorials/colpali_sagemaker_setup.md) | Vision-language model on SageMaker GPU, two-stage KNN + late interaction reranking |
 | BDA + Titan Modality | [tutorials/bda_titan_modality_setup.md](tutorials/bda_titan_modality_setup.md) | BDA parses elements by type, Titan embeds text and images separately |
 | Text-Only Chunking | [tutorials/text_chunking_setup.md](tutorials/text_chunking_setup.md) | BDA extracts text, chunks with overlap, Titan text embedding |
-| OpenSearch Cluster | [tutorials/opensearch_setup.md](tutorials/opensearch_setup.md) | Local 2-node cluster with Docker Compose |
 
 Follow the tutorials to set up one or more approaches, ingest your data, then run the benchmark to compare them.
 
